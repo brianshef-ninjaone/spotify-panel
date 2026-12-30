@@ -1,0 +1,13 @@
+{
+  "name": "spotify-player",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Developer scripts for the spotify-player Claude Code mod. Nothing here is installed at runtime.",
+  "license": "MIT",
+  "scripts": {
+    "validate": "claude plugin validate .",
+    "typecheck": "tsc -p .",
+    "test": "claude plugin test .",
+    "check": "node --check scripts/auth.mjs && npm run validate && npm run typecheck && npm test"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "spotify-player",
+  "version": "0.1.0",
+  "description": "A mini Spotify player pane styled after Spotify's macOS miniplayer: reads the Spotify desktop app on macOS and falls back to the Spotify Web API.",
+  "author": { "name": "brianshef-ninjaone" },
+  "license": "MIT",
+  "homepage": "https://github.com/brianshef-ninjaone/spotify-panel",
+  "repository": "https://github.com/brianshef-ninjaone/spotify-panel",
+  "keywords": ["spotify", "music", "pane", "mod", "macos"],
+  "types": "./types/index.d.ts"
+}

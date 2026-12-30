@@ -1,0 +1,11 @@
+{
+  "name": "spotify-panel",
+  "owner": { "name": "brianshef-ninjaone" },
+  "plugins": [
+    {
+      "name": "spotify-player",
+      "source": "./",
+      "description": "A mini Spotify player pane for Claude Code, styled after Spotify's macOS miniplayer."
+    }
+  ]
+}
