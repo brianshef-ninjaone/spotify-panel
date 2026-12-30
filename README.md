@@ -1,4 +1,7 @@
-# spotify-panel
+<h1>
+  <img src="assets/icon.svg" alt="" width="40" height="40" align="absmiddle">
+  spotify-panel
+</h1>
 
 A mini Spotify player that lives in a pane beside your Claude Code conversation. It is styled after Spotify's own macOS miniplayer: rounded cover art, track and artist, a rounded progress bar with elapsed and total time, and shuffle, previous, play or pause, next and repeat controls.
 
