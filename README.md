@@ -164,13 +164,12 @@ Layout:
 | --- | --- |
 | `.claude-plugin/plugin.json` | Plugin manifest. |
 | `.claude-plugin/marketplace.json` | Makes this repository installable as a marketplace. |
+| `.claude-plugin/icon.png` | Plugin icon, rendered from `assets/icon.svg`. |
 | `hooks/register.tsx` | The mod: polling, controls, `/spotify` command, pane rendering. |
 | `types/index.d.ts` | The mod's state contract. |
 | `scripts/auth.mjs` | One-shot PKCE sign-in helper for the Web API. |
 | `scripts/round-cover.js` | AppKit script that rounds the cover art's corners. |
 | `tests/pane.test.tsx` | Pane rendering tests across terminal, desktop, VS Code and mobile surfaces. |
-
-See [TODO.md](TODO.md) for open items.
 
 ## Privacy and security
 

@@ -1,6 +1,9 @@
 {
   "name": "spotify-panel",
-  "owner": { "name": "brianshef-ninjaone" },
+  "description": "Claude Code mods by brianshef-ninjaone. Currently: a mini Spotify player pane.",
+  "owner": {
+    "name": "brianshef-ninjaone"
+  },
   "plugins": [
     {
       "name": "spotify-player",

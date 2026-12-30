@@ -13,7 +13,7 @@ jobs:
     # The mod's TypeScript types are written by the Claude Code engine when the mod loads,
     # so `tsc` and `claude plugin test` run locally (see CONTRIBUTING.md). CI checks what
     # it can without the engine.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,8 +32,18 @@ jobs:
           "
       - name: Sign-in helper parses
         run: node --check scripts/auth.mjs
-      - name: Cover-rounding script compiles
-        run: osascript -l JavaScript -e 'ObjC.import("AppKit"); "ok"'
+      - name: Cover-rounding script parses
+        # JXA is plain JavaScript syntax; its ObjC globals only exist on macOS, so this checks
+        # syntax only.
+        run: node --check scripts/round-cover.js
+      - name: Icon is a square PNG of an accepted size
+        run: |
+          node -e "
+            const b=require('fs').readFileSync('.claude-plugin/icon.png');
+            const w=b.readUInt32BE(16), h=b.readUInt32BE(20);
+            if(b.toString('latin1',1,4)!=='PNG'||w!==h||w<512||w>2048||b.length>2*1024*1024){console.error('bad icon',w,h,b.length);process.exit(1)}
+            console.log('ok icon',w+'x'+h)
+          "
       - name: No tokens committed
         run: |
           if grep -rEn --exclude-dir=.git --exclude-dir=node_modules '(BQ[A-Za-z0-9_-]{60,}|ghp_[A-Za-z0-9]{30,}|gho_[A-Za-z0-9]{30,})' .; then
